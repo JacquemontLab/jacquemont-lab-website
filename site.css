@@ -301,7 +301,6 @@ footer .mark{width:104px;height:104px}
 address{font-style:normal}
 footer strong{display:block;font:400 28px/1.1 "Josefin Sans",sans-serif;margin-bottom:6px}
 footer p{margin:0;overflow-wrap:anywhere}
-footer .credit{grid-column:1/-1;font-size:15px;line-height:1.4;color:#c9c2d8}   /* demandé par la licence de la UMAP : à garder tant qu'elle est en fond */
 
 /* ---- pages étroites ---- */
 @media (max-width:900px),(max-aspect-ratio:1/1),(max-height:500px){
