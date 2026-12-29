@@ -4,8 +4,8 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const at = f => new URL(`../${f}`, import.meta.url).href;    // les pages françaises, dans fr/, partagent ces fichiers
 
-// la photo « Break the ice » n'a que 900 px de large : au-delà, on la montre entière et moins large plutôt qu'agrandie
-shatter($('#stage'), $('#shatter'), $('#other'), at('img/team.webp'), at($('#stage').clientWidth > 900 ? 'img/axes-full.webp' : 'img/axes.webp'), calm);
+// les deux photos ont exactement le même format, 1248 × 832 : l'une prend la place de l'autre au pixel près
+shatter($('#stage'), $('#shatter'), $('#other'), at('img/team.webp'), at('img/axes.webp'), calm);
 
 /* ---------- publications et médias : les flèches avancent d'autant de cartes qu'on en voit ---------- */
 for (const strip of $$('.strip')) {

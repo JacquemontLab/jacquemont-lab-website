@@ -11,7 +11,7 @@
 @font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 
 *{box-sizing:border-box;min-width:0}
-.duo,.pubs,.team,.tools,.media{scroll-margin-top:36px}
+section[id]{scroll-margin-top:max(36px,108px - 9vh)}   /* depuis le menu, le titre arrive sous le bandeau, même sur un écran bas */
 body{margin:0;background:var(--wall);color:var(--ink);font:400 19px/1.5 "Alegreya Sans","Gill Sans","Segoe UI",sans-serif;overflow-x:clip}
 /* le fond : la UMAP des neurones du cerveau humain adulte, une cellule par point, immobile et transparente, derrière toutes les pages.
    Données : Siletti et al., 2023, Science, doi 10.1126/science.add7046, CC BY-NC 4.0. Dessin : tools/images/umap.py */
@@ -60,7 +60,7 @@ h1 span{display:block}
 /* la photo d'équipe, et son bouton posé dans l'angle du bas, là où il ne cache aucun visage */
 .group{position:relative;margin:0}
 .stage{position:relative;aspect-ratio:3/2;overflow:hidden}
-.stage img{width:100%;height:100%;object-fit:contain;object-position:100%}
+.stage img{width:100%;height:100%;object-fit:cover}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .group figcaption{position:absolute;z-index:1;right:12px;bottom:12px;margin:0}
 #other{position:relative;display:block;font:400 17px/1 "Josefin Sans",sans-serif;padding:11px 13px 7px;color:#fff;background:rgba(40,26,57,.72);transition:background-color .2s}
@@ -125,8 +125,14 @@ figcaption{font-size:15px;color:var(--soft);margin-top:7px}
 .live .works li:not(.on) .work{display:none}
 
 /* ---- publications et médias : une rangée qui défile, avec une flèche de chaque côté (main.js), au doigt ou à la barre ----
+   La rangée prend toute la ligne : sur grand écran, on voit plus de cartes, jamais de plus de 442 px, la largeur prévue pour les images.
    --n : cartes visibles ; --w : leur largeur ; --r : hauteur de l'image pour une largeur de 1, qui place les flèches au milieu */
-.strip{--n:3;--gap:clamp(20px,2.4vw,38px);--w:calc((100cqw - (var(--n) - 1)*var(--gap))/var(--n));position:relative;max-width:1400px;container-type:inline-size}
+.strip{--n:3;--gap:clamp(20px,2.4vw,38px);--w:calc((100cqw - (var(--n) - 1)*var(--gap))/var(--n));position:relative;container-type:inline-size}
+@media (min-width:1590px){.strip{--n:4}}
+@media (min-width:2100px){.strip{--n:5}}
+@media (min-width:2580px){.strip{--n:6}}
+@media (min-width:3060px){.strip{--n:7}}
+@media (min-width:3540px){.strip{--n:8}}
 .strip ul{display:grid;grid-auto-flow:column;grid-auto-columns:var(--w);gap:var(--gap);margin:-6px;padding:6px 6px 20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:6px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
 .strip li{scroll-snap-align:start}
 .arrow{position:absolute;z-index:1;top:calc(var(--w)*var(--r)/2 - 28px);left:-28px;width:56px;height:56px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3' d='M24 17l11 11-11 11'/%3E%3C/svg%3E");transition:background-color .2s,opacity .2s}

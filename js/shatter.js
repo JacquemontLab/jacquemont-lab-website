@@ -41,7 +41,7 @@ export function shatter(stage, canvas, button, first, second, calm) {
   for (const [n, s, o] of [['aPos', 2, 0], ['aMid', 2, 8], ['aRnd', 3, 16]]) { const l = gl.getAttribLocation(p, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, s, gl.FLOAT, false, 28, o); }
   gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
-  const tex = [], load = src => new Promise(ok => { const i = new Image(); i.onload = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); t.ratio = i.width / i.height; ok(t); }; i.src = src; });
+  const tex = [], load = src => new Promise(ok => { const i = new Image(); i.onload = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); ok(t); }; i.src = src; });
   const draw = t => {
     const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(stage.clientWidth * d), h = Math.round(stage.clientHeight * d);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -49,9 +49,7 @@ export function shatter(stage, canvas, button, first, second, calm) {
     img.style.visibility = t > 0 ? 'hidden' : '';
     if (t <= 0) return;
     gl.uniform1f(uAsp, w / h);
-    const bw = Math.min(w, Math.round(h * tex[1].ratio)); gl.viewport(w - bw, 0, bw, h); // entière et à droite, comme l'image dans site.css
     gl.uniform1i(uBack, 1); gl.bindTexture(gl.TEXTURE_2D, tex[1]); gl.drawArrays(gl.TRIANGLES, count, 6);
-    gl.viewport(0, 0, w, h);
     if (t < 1) { gl.uniform1i(uBack, 0); gl.uniform1f(uT, t); gl.bindTexture(gl.TEXTURE_2D, tex[0]); gl.drawArrays(gl.TRIANGLES, 0, count); }
   };
   let t = 0, run = 0, last = 0;
