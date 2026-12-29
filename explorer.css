@@ -1,0 +1,83 @@
+/* L'explorateur de CNV (explorer.html). Couleurs, polices et boutons viennent de site.css ; ici, seulement ce qui est propre à cette page. */
+.inner main.explorer{padding-top:clamp(116px,15vh,150px)}
+.explore{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 clamp(28px,5vw,84px);align-items:start;padding-bottom:7vh}
+.pick{position:sticky;top:104px}
+@media (max-height:640px){.pick{position:static}} /* écran bas : la colonne ne tiendrait pas entière */
+.pick h1{font-size:clamp(40px,min(4.4vw,8vh),72px)}
+.pick>p{max-width:30em;margin-bottom:.5em}
+
+/* ---- l'anneau du génome ---- */
+.ring{position:relative;max-width:min(100%,64vh,580px);margin:4px auto 0}
+.ring svg{width:100%;height:auto;overflow:visible}
+.ring .mark-region{cursor:pointer;outline:none}
+.ring .mark-region text{font:400 25px "Josefin Sans",sans-serif;letter-spacing:-.02em;fill:var(--ink)}
+.ring .mark-region .spike{opacity:.55;transition:opacity .25s}
+.ring .mark-region .lead{stroke:var(--line);stroke-width:1.5;fill:none}
+.ring .mark-region:hover .spike,.ring .mark-region.on .spike,.ring .mark-region.near .spike{opacity:1}
+.ring .mark-region:hover text{text-decoration:underline;text-decoration-color:var(--magenta);text-underline-offset:5px}
+.ring .mark-region.on text{font-weight:600}
+.ring .mark-region.on .under{fill:var(--orange)}
+.ring .under{fill:none}
+.ring .mark-region:focus-visible .hit{stroke:var(--magenta);stroke-width:3}
+.ring .num{font:400 15px "Josefin Sans",sans-serif;fill:var(--soft);text-anchor:middle}
+.ring .mid{text-anchor:middle;font:300 56px "Josefin Sans",sans-serif;letter-spacing:-.04em;fill:var(--ink)}
+.ring .mid2{text-anchor:middle;font:400 20px "Alegreya Sans",sans-serif;fill:var(--soft)}
+
+/* ---- avant tout choix : les régions, en liste ---- */
+.start{padding-top:8px}
+.start button{display:block;width:100%;padding:18px 0 16px;border-top:1px solid #dfdbe6;text-align:left;color:var(--soft)}
+.start button:first-child{border-top:0}
+.start b{display:block;font:300 clamp(34px,3.2vw,48px)/1.1 "Josefin Sans",sans-serif;letter-spacing:-.04em;color:var(--ink)}
+.start button:hover b{text-decoration:underline;text-decoration-color:var(--magenta);text-decoration-thickness:2px;text-underline-offset:.16em}
+
+/* ---- la région choisie ---- */
+.region{scroll-margin-top:110px}
+.region h2:focus{outline:none}
+.region h2{font-size:clamp(40px,4vw,62px);margin:0}
+.sub{color:var(--soft);margin:0 0 .3em}
+.pair{display:flex;gap:26px;margin:0 0 6px}
+.pair button{min-height:44px;padding:10px 0 5px;border-bottom:3px solid transparent;font-weight:500}
+.pair button:hover{border-color:var(--line)}
+.pair [aria-pressed=true]{border-color:var(--orange)}
+.map{display:block;width:100%;height:auto;margin:14px 0 0;overflow:visible}
+.map text{font:400 15px "Alegreya Sans",sans-serif;fill:var(--soft)}
+.map .gene{cursor:pointer}
+.map .gene rect{fill:var(--violet);opacity:.55}
+.map .gene.on rect{fill:var(--ink);opacity:1}
+.place-line{font-size:17px;color:var(--soft);margin:10px 0 0;line-height:1.4}
+.names{display:flex;flex-wrap:wrap;gap:0 14px;margin:10px 0 0;font-size:17px}
+.names button{min-height:36px;padding:4px 0;font-style:italic;border-bottom:2px solid transparent;line-height:1.2}
+.names button:hover{border-color:var(--line)}
+.names [aria-pressed=true]{border-color:var(--ink)}
+.card{min-height:3.2em;margin:10px 0 0;padding-left:14px;border-left:3px solid var(--line);line-height:1.4}
+.card.on{border-color:var(--orange)}
+.card p{margin:0}.card em{font-style:italic}
+.region h3{font-size:26px;letter-spacing:-.02em;margin:34px 0 12px}
+
+/* ---- les articles ---- */
+.list li{border-top:1px solid #dfdbe6;padding:13px 0 9px}
+.list a.t{display:block;font:400 20px/1.22 "Josefin Sans",sans-serif;letter-spacing:-.012em;text-decoration:none;text-wrap:pretty}
+.list a.t:hover{text-decoration:underline;text-decoration-color:var(--magenta);text-decoration-thickness:2px;text-underline-offset:.2em}
+.list .src{margin:4px 0 0;color:var(--soft);font-size:17px;line-height:1.35}
+.list .src button{min-height:32px;text-decoration:underline;text-decoration-color:var(--magenta);text-decoration-thickness:1px;text-underline-offset:.2em}
+.list summary{display:inline-block;padding:7px 0;font-size:17px;color:var(--soft);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--line)}
+.list summary:hover{color:var(--ink);text-decoration-color:var(--magenta)}
+.list blockquote{margin:2px 0 8px;padding-left:14px;border-left:3px solid var(--orange);line-height:1.4}
+.topics{display:flex;flex-wrap:wrap;gap:0 20px;margin:0 0 8px}
+.topics button{min-height:44px;padding:9px 0 5px;color:var(--soft);border-bottom:3px solid transparent;font-size:18px}
+.topics button:hover{border-color:var(--line)}
+.topics [aria-pressed=true]{color:var(--ink);font-weight:500;border-color:var(--orange)}
+.note{color:var(--soft);font-size:17px}
+.note p{max-width:44em;margin:0 0 .6em}
+
+@media (max-width:900px){
+  .explore{grid-template-columns:minmax(0,1fr);gap:30px}
+  .inner main.explorer{padding-top:92px}
+  .pick{position:static}
+  .ring{max-width:min(100%,460px)}
+  .ring .mark-region text{font-size:33px}.ring .num{font-size:20px}.ring .mid{font-size:60px}.ring .mid2{font-size:27px}
+  .region{scroll-margin-top:86px}
+  .names{gap:0 18px}.names button{min-height:44px}
+}
+@media (max-width:640px){.map text{font-size:14px}}
+.pick .def{font-size:17px;color:var(--soft);line-height:1.4;margin-top:16px}
