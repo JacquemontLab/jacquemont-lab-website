@@ -41,6 +41,7 @@
 .pair [aria-pressed=true]{border-color:var(--orange)}
 .map{display:block;width:100%;height:auto;margin:14px 0 0;overflow:visible}
 .map text{font:400 15px "Alegreya Sans",sans-serif;fill:var(--soft)}
+.map .arm{fill:none;stroke:var(--ink);stroke-width:2}
 .map .gene{cursor:pointer}
 .map .gene rect{fill:var(--violet);opacity:.55}
 .map .gene.on rect{fill:var(--ink);opacity:1}

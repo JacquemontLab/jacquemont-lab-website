@@ -32,12 +32,12 @@ $('.tools .rest').addEventListener('toggle', e => { if (!e.target.open) $('summa
 
 /* ---------- la paire de chromosomes : bandes à l'échelle, d'après data/bands.json ----------
    Le premier chromosome est typique ; le second perd la bande choisie, la garde ou la porte deux fois. */
-const STAIN = { gneg: '#e9e5ef', gpos25: '#cbc3d8', gpos50: '#a99dbd', gpos75: '#7d6e97', gpos100: '#574772' }; // les mêmes teintes que dans explorer.js
+const STAIN = { gneg: '#fff', gpos25: '#c6bad8', gpos50: '#9583b0', gpos75: '#634f84', gpos100: '#35224f' }; // les mêmes teintes que dans explorer.js
 const dose = { chr: 'chr16', band: 'p11.2', copies: 2 };
 let bands = null, regions = [], drawn = '';                  // regions : pour chaque chromosome, les deux emplacements de la bande choisie
 function piece(width, stain) {
   const i = document.createElement('i');
-  i.style.width = `${width}px`; if (stain) i.style.background = STAIN[stain] ?? '#d8d2e2'; else i.className = 'region';
+  i.style.width = `${width}px`; if (stain) i.style.background = STAIN[stain] ?? '#dcd4e6'; else i.className = 'region';
   return i;
 }
 function chromosome(list, scale) {

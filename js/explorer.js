@@ -88,7 +88,7 @@ function drawRing() {
 }
 
 /* ---------- la région : le chromosome, puis ses gènes à l'échelle ---------- */
-const STAIN = { gneg: '#e9e5ef', gpos25: '#cbc3d8', gpos50: '#a99dbd', gpos75: '#7d6e97', gpos100: '#574772', gvar: '#d8d2e2', stalk: '#d8d2e2' };
+const STAIN = { gneg: '#fff', gpos25: '#c6bad8', gpos50: '#9583b0', gpos75: '#634f84', gpos100: '#35224f' };
 function drawMap() {
   const box = $('.map'), W = box.clientWidth; if (!W || !id) return;
   const r = region(id), bands = data.bands['chr' + r.chr], L = bands[bands.length - 1][2], X = p => p / L * W, H = 24, y0 = 26;
@@ -97,9 +97,10 @@ function drawMap() {
   const cen = bands.filter(b => b[3] === 'acen'), mid = X(cen[0][2]);
   clip.append(el('rect', { x: 0, y: y0, width: mid, height: H, rx: 11 }), el('rect', { x: mid, y: y0, width: W - mid, height: H, rx: 11 }));
   const g = el('g', { 'clip-path': 'url(#chrom)' });
-  for (const b of bands) g.append(el('rect', { x: X(b[1]), y: y0, width: X(b[2] - b[1]) + .4, height: H, fill: STAIN[b[3]] || '#bdb2cc' }));
+  for (const b of bands) g.append(el('rect', { x: X(b[1]), y: y0, width: X(b[2] - b[1]) + .4, height: H, fill: STAIN[b[3]] || '#dcd4e6' }));
+  const arm = (x, width) => el('rect', { class: 'arm', x: x + 1, y: y0 + 1, width: width - 2, height: H - 2, rx: 10 }); // le contour, qui détache le chromosome du fond
   const x1 = X(r.start), x2 = Math.max(X(r.end), x1 + 4), Y = 128;
-  box.append(clip, el('text', { x: 0, y: 14 }, `${t().chr} ${r.chr}`), g,
+  box.append(clip, el('text', { x: 0, y: 14 }, `${t().chr} ${r.chr}`), g, arm(0, mid), arm(mid, W - mid),
     el('polygon', { points: `${x1},${y0 + H} ${x2},${y0 + H} ${W},${Y - 22} 0,${Y - 22}`, fill: 'var(--orange)', opacity: .13 }),
     el('rect', { x: x1, y: y0 - 5, width: x2 - x1, height: H + 10, fill: 'var(--orange)' }),
     el('line', { x1: 0, x2: W, y1: Y - 22, y2: Y - 22, stroke: 'var(--orange)', 'stroke-width': 2 }));

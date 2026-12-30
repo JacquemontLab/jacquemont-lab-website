@@ -86,11 +86,12 @@ h1 span{display:block}
 /* ---- dosage ---- */
 .dosage>p{margin:0}
 /* une paire de chromosomes, vus à plat ; la bande choisie est en orange (main.js) */
-.pair{display:grid;gap:16px;min-height:72px;margin-bottom:22px}
-.pair div{display:flex;height:28px}
-.pair span{display:flex;overflow:hidden;border-radius:14px}
-.pair i{flex:none;height:100%;transition:width .45s cubic-bezier(.3,.7,.2,1)}
-.pair .region{background:var(--orange);box-shadow:inset -1px 0 #fff}
+#pair{display:grid;gap:16px;min-height:84px;margin-bottom:22px}
+#pair div{display:flex;height:34px}
+#pair span{position:relative;display:flex;overflow:hidden;border-radius:17px}
+#pair span::after{content:"";position:absolute;inset:0;border:2px solid var(--ink);border-radius:inherit} /* le contour, qui détache le chromosome du fond */
+#pair i{flex:none;height:100%;transition:width .45s cubic-bezier(.3,.7,.2,1)}
+#pair .region{background:var(--orange);box-shadow:inset -1px 0 #fff}
 .loci{display:flex;flex-wrap:wrap;gap:0 clamp(16px,2.1vw,30px);font:300 clamp(24px,2vw,30px)/1 "Josefin Sans",sans-serif;letter-spacing:-.03em}
 .loci button{min-height:44px;padding:.3em 0 0;color:#6f6580;transition:color .25s}
 .loci button:hover{color:var(--soft)}
